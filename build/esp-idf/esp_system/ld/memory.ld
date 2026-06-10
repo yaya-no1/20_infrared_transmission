@@ -54,6 +54,11 @@
 /* CPU instruction prefetch padding size for memory protection scenario */
 /* Memory alignment size for PMS */
     /* rtc timer data (s_rtc_timer_retain_mem, see esp_clk.c files). For rtc_timer_data_in_rtc_mem section. */
+/* If the cache size is less than 512KB, then there is a region of RAM
+
+ * above the ROM-reserved region and below the start of the cache.
+
+ */
 MEMORY
 {
   /**
@@ -76,7 +81,8 @@ MEMORY
    * Enabling Bluetooth & Trace Memory features in menuconfig will decrease the amount of RAM available.
 
    */
-  sram_seg (RWX) : org = 0x4FF00000 + 0x20000, len = 0x4FFAEFC0 - 0x4FF00000 + 0x20000
+  sram_low (RWX) : org = 0x4FF00000, len = 0x4FF2CBD0 - 0x4FF00000
+  sram_high (RW) : org = 0x4FF40000, len = 0x80000 - 0x20000
   /* PSRAM mapped constant data */
   drom_seg (R) : org = 0x48000020, len = (0x10000 << 10) - 0x20
   /* (See irom_seg for meaning of 0x20 offset in the above.) */

@@ -1,31 +1,37 @@
 {
-    "C_Cpp.intelliSenseEngine": "default",
-    "idf.adapterTargetName": "esp32p4",
-    "idf.customExtraPaths": "d:\\ESP_IDF\\Espressif\\tools\\tools\\xtensa-esp-elf-gdb\\14.2_20240403\\xtensa-esp-elf-gdb\\bin;d:\\ESP_IDF\\Espressif\\tools\\tools\\riscv32-esp-elf-gdb\\14.2_20240403\\riscv32-esp-elf-gdb\\bin;d:\\ESP_IDF\\Espressif\\tools\\tools\\xtensa-esp-elf\\esp-13.2.0_20240530\\xtensa-esp-elf\\bin;d:\\ESP_IDF\\Espressif\\tools\\tools\\riscv32-esp-elf\\esp-13.2.0_20240530\\riscv32-esp-elf\\bin;d:\\ESP_IDF\\Espressif\\tools\\tools\\esp32ulp-elf\\2.38_20240113\\esp32ulp-elf\\bin;d:\\ESP_IDF\\Espressif\\tools\\tools\\cmake\\3.24.0\\bin;d:\\ESP_IDF\\Espressif\\tools\\tools\\openocd-esp32\\v0.12.0-esp32-20240726\\openocd-esp32\\bin;d:\\ESP_IDF\\Espressif\\tools\\tools\\ninja\\1.11.1;d:\\ESP_IDF\\Espressif\\tools\\tools\\idf-exe\\1.0.3;d:\\ESP_IDF\\Espressif\\tools\\tools\\ccache\\4.8\\ccache-4.8-windows-x86_64;d:\\ESP_IDF\\Espressif\\tools\\tools\\dfu-util\\0.11\\dfu-util-0.11-win64;d:\\ESP_IDF\\Espressif\\tools\\tools\\esp-rom-elfs\\20240305",
-    "idf.customExtraVars": {
-        "OPENOCD_SCRIPTS": "d:\\ESP_IDF\\Espressif\\tools\\tools\\openocd-esp32\\v0.12.0-esp32-20240726/openocd-esp32/share/openocd/scripts",
-        "IDF_CCACHE_ENABLE": "1",
-        "ESP_ROM_ELF_DIR": "d:\\ESP_IDF\\Espressif\\tools\\tools\\esp-rom-elfs\\20240305/"
-    },
-    "idf.espIdfPathWin": "D:/Espressif/frameworks/esp-idf-v5.5.4/",
-    "idf.openOcdConfigs": [
-        "board/esp32p4-builtin.cfg"
-    ],
-    "idf.portWin": "COM127",
-    "idf.pythonBinPathWin": "d:\\ESP_IDF\\Espressif\\tools\\python_env\\idf5.4_py3.11_env\\Scripts\\python.exe",
-    "idf.toolsPathWin": "D:\\Espressif",
-    "files.associations": {
-        "freertos.h": "c",
-        "esp_log.h": "c",
-        "cstdint": "c",
-        "myiic.h": "c",
-        "gpio.h": "c",
-        "stdio.h": "c",
-        "i2c_master.h": "c"
-    },
-    "idf.flashType": "UART",
-    "C_Cpp.errorSquiggles": "disabled",
-    "files.autoGuessEncoding": true,
-    "idf.gitPathWin": "d:\\ESP_IDF\\Espressif\\tools\\tools\\idf-git\\2.39.2\\cmd\\git.exe",
-    "idf.pythonInstallPath": "D:\\Espressif\\tools\\idf-python\\3.11.2\\python.exe"
+  "C_Cpp.intelliSenseEngine": "default",
+  "idf.adapterTargetName": "esp32p4",
+  "idf.customExtraPaths": "D:\\Espressif\\tools\\riscv32-esp-elf-gdb\\16.3_20250913\\riscv32-esp-elf-gdb\\bin;D:\\Espressif\\tools\\riscv32-esp-elf\\esp-14.2.0_20260121\\riscv32-esp-elf\\bin;D:\\Espressif\\tools\\cmake\\3.30.2\\bin;D:\\Espressif\\tools\\openocd-esp32\\v0.12.0-esp32-20251215\\openocd-esp32\\bin;D:\\Espressif\\tools\\ninja\\1.12.1;D:\\Espressif\\tools\\ccache\\4.12.1\\ccache-4.12.1-windows-x86_64;D:\\Espressif\\tools\\dfu-util\\0.11\\dfu-util-0.11-win64;D:\\Espressif\\tools\\esp-rom-elfs\\20241011",
+  "idf.customExtraVars": {
+    "OPENOCD_SCRIPTS": "D:\\Espressif\\tools\\openocd-esp32\\v0.12.0-esp32-20251215\\openocd-esp32\\share\\openocd\\scripts",
+    "IDF_CCACHE_ENABLE": "1",
+    "ESP_ROM_ELF_DIR": "D:\\Espressif\\tools\\esp-rom-elfs\\20241011"
+  },
+  "idf.espIdfPathWin": "D:/Espressif/frameworks/esp-idf-v5.5.4/",
+  "idf.openOcdConfigs": [
+    "board/esp32p4-builtin.cfg"
+  ],
+  "idf.portWin": "COM13",
+  "idf.pythonBinPathWin": "D:\\Espressif\\python_env\\idf5.5_py3.11_env\\Scripts\\python.exe",
+  "idf.toolsPathWin": "D:\\Espressif",
+  "files.associations": {
+    "freertos.h": "c",
+    "esp_log.h": "c",
+    "cstdint": "c",
+    "myiic.h": "c",
+    "gpio.h": "c",
+    "stdio.h": "c",
+    "i2c_master.h": "c"
+  },
+  "idf.flashType": "UART",
+  "C_Cpp.errorSquiggles": "disabled",
+  "files.autoGuessEncoding": true,
+  "idf.gitPathWin": "D:\\Espressif\\tools\\idf-git\\2.44.0\\cmd\\git.exe",
+  "idf.pythonInstallPath": "D:\\Espressif\\tools\\idf-python\\3.11.2\\python.exe",
+  "clangd.path": "D:\\Espressif\\tools\\esp-clang\\esp-19.1.2_20250312\\esp-clang\\bin\\clangd.exe",
+  "clangd.arguments": [
+    "--background-index",
+    "--query-driver=D:\\Espressif\\tools\\riscv32-esp-elf\\esp-14.2.0_20260121\\riscv32-esp-elf\\bin\\riscv32-esp-elf-gcc.exe",
+    "--compile-commands-dir=d:\\hongwai_demo\\20_infrared_transmission\\build"
+  ]
 }

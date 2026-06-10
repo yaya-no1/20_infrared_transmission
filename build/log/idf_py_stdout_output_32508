@@ -1,0 +1,94 @@
+Command: ninja flash
+[1/14] Generating x509_crt_bundle
+[2/14] Generating ../../partition_table/partition-table.bin
+Partition table binary generated. Contents:
+*******************************************************************************
+# ESP-IDF Partition Table
+# Name, Type, SubType, Offset, Size, Flags
+nvs,data,nvs,0x9000,24K,
+phy_init,data,phy,0xf000,4K,
+factory,app,factory,0x10000,1984K,
+vfs,data,fat,0x200000,10M,
+storage,data,spiffs,0xc00000,4M,
+*******************************************************************************
+[3/14] Generating ../../x509_crt_bundle.S
+[4/14] Building ASM object esp-idf/mbedtls/CMakeFiles/__idf_mbedtls.dir/__/__/x509_crt_bundle.S.obj
+[5/14] Linking C static library esp-idf\mbedtls\libmbedtls.a
+[6/14] Performing configure step for 'bootloader'
+-- Minimal build - OFF
+-- Building ESP-IDF components for target esp32p4
+-- ESP-TEE is currently supported only on the esp32c6;esp32h2;esp32c5 SoCs
+-- Project sdkconfig file D:/hongwai_demo/20_infrared_transmission/sdkconfig
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.5.4/components/riscv/ld/rom.api.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.5.4/components/soc/esp32p4/ld/esp32p4.peripherals.ld
+-- Bootloader project name: "bootloader" version: 1
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_rom/esp32p4/ld/esp32p4.rom.eco5.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_rom/esp32p4/ld/esp32p4.rom.api.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_rom/esp32p4/ld/esp32p4.rom.eco5.rvfp.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_rom/esp32p4/ld/esp32p4.rom.wdt.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_rom/esp32p4/ld/esp32p4.rom.systimer.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_rom/esp32p4/ld/esp32p4.rom.version.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_rom/esp32p4/ld/esp32p4.rom.eco5.libc.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_rom/esp32p4/ld/esp32p4.rom.libc-suboptimal_for_misaligned_mem.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_rom/esp32p4/ld/esp32p4.rom.eco5.newlib.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.5.4/components/bootloader/subproject/main/ld/esp32p4/bootloader.rom.ld
+-- Components: bootloader bootloader_support efuse esp_app_format esp_bootloader_format esp_common esp_hw_support esp_rom esp_security esp_system esptool_py freertos hal log main micro-ecc newlib partition_table riscv soc spi_flash
+-- Component paths: D:/Espressif/frameworks/esp-idf-v5.5.4/components/bootloader D:/Espressif/frameworks/esp-idf-v5.5.4/components/bootloader_support D:/Espressif/frameworks/esp-idf-v5.5.4/components/efuse D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_app_format D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_bootloader_format D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_common D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_hw_support D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_rom D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_security D:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_system D:/Espressif/frameworks/esp-idf-v5.5.4/components/esptool_py D:/Espressif/frameworks/esp-idf-v5.5.4/components/freertos D:/Espressif/frameworks/esp-idf-v5.5.4/components/hal D:/Espressif/frameworks/esp-idf-v5.5.4/components/log D:/Espressif/frameworks/esp-idf-v5.5.4/components/bootloader/subproject/main D:/Espressif/frameworks/esp-idf-v5.5.4/components/bootloader/subproject/components/micro-ecc D:/Espressif/frameworks/esp-idf-v5.5.4/components/newlib D:/Espressif/frameworks/esp-idf-v5.5.4/components/partition_table D:/Espressif/frameworks/esp-idf-v5.5.4/components/riscv D:/Espressif/frameworks/esp-idf-v5.5.4/components/soc D:/Espressif/frameworks/esp-idf-v5.5.4/components/spi_flash
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.5.4/components/bootloader/subproject/main/ld/esp32p4/bootloader.rev3.ld
+-- Configuring done (13.0s)
+-- Generating done (0.2s)
+-- Build files have been written to: D:/hongwai_demo/20_infrared_transmission/build/bootloader
+[7/14] Performing build step for 'bootloader'
+[1/2] Generating binary image from built executable
+esptool.py v4.12.dev1
+Creating esp32p4 image...
+Merged 2 ELF sections
+Successfully created esp32p4 image.
+Generated D:/hongwai_demo/20_infrared_transmission/build/bootloader/bootloader.bin
+[2/2] C:\Windows\system32\cmd.exe /C "cd /D D:\hongwai_demo\20_infrared_transmission\build\bootloader\esp-idf\esptool_py && D:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe D:/Espressif/frameworks/esp-idf-v5.5.4/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x2000 D:/hongwai_demo/20_infrared_transmission/build/bootloader/bootloader.bin"
+Bootloader binary size 0x5580 bytes. 0xa80 bytes (11%) free.
+[8/14] No install step for 'bootloader'
+[9/14] Completed 'bootloader'
+[10/14] Generating esp-idf/esp_system/ld/sections.ld
+[11/14] Linking CXX executable 20_infrared_transmission.elf
+[12/14] Generating binary image from built executable
+esptool.py v4.12.dev1
+Creating esp32p4 image...
+Merged 2 ELF sections
+Successfully created esp32p4 image.
+Generated D:/hongwai_demo/20_infrared_transmission/build/20_infrared_transmission.bin
+[13/14] C:\Windows\system32\cmd.exe /C "cd /D D:\hongwai_demo\20_infrared_transmission\build\esp-idf\esptool_py && D:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe D:/Espressif/frameworks/esp-idf-v5.5.4/components/partition_table/check_sizes.py --offset 0x8000 partition --type app D:/hongwai_demo/20_infrared_transmission/build/partition_table/partition-table.bin D:/hongwai_demo/20_infrared_transmission/build/20_infrared_transmission.bin"
+20_infrared_transmission.bin binary size 0x46210 bytes. Smallest app partition is 0x1f0000 bytes. 0x1a9df0 bytes (86%) free.
+[13/14] C:\Windows\system32\cmd.exe /C "cd /D D:\Espressif\frameworks\esp-idf-v5.5.4\components\esptool_py && D:\Espressif\tools\cmake\3.30.2\bin\cmake.exe -D IDF_PATH=D:/Espressif/frameworks/esp-idf-v5.5.4 -D SERIAL_TOOL=D:/Espressif/python_env/idf5.5_py3.11_env/Scripts/python.exe;;D:/Espressif/frameworks/esp-idf-v5.5.4/components/esptool_py/esptool/esptool.py;--chip;esp32p4 -D SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args -D WORKING_DIRECTORY=D:/hongwai_demo/20_infrared_transmission/build -P D:/Espressif/frameworks/esp-idf-v5.5.4/components/esptool_py/run_serial_tool.cmake"
+esptool.py --chip esp32p4 -p COM13 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 16MB 0x2000 bootloader/bootloader.bin 0x10000 20_infrared_transmission.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.12.dev1
+Serial port COM13
+Connecting...
+Chip is ESP32-P4 (revision v1.0)
+Features: High-Performance MCU
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: 30:ed:a0:e2:10:17
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+
+A fatal error occurred: bootloader/bootloader.bin requires chip revision in range [v3.1 - v3.99] (this chip is revision v1.0). Use --force to flash anyway.
+FAILED: CMakeFiles/flash D:/hongwai_demo/20_infrared_transmission/build/CMakeFiles/flash 
+C:\Windows\system32\cmd.exe /C "cd /D D:\Espressif\frameworks\esp-idf-v5.5.4\components\esptool_py && D:\Espressif\tools\cmake\3.30.2\bin\cmake.exe -D IDF_PATH=D:/Espressif/frameworks/esp-idf-v5.5.4 -D SERIAL_TOOL=D:/Espressif/python_env/idf5.5_py3.11_env/Scripts/python.exe;;D:/Espressif/frameworks/esp-idf-v5.5.4/components/esptool_py/esptool/esptool.py;--chip;esp32p4 -D SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args -D WORKING_DIRECTORY=D:/hongwai_demo/20_infrared_transmission/build -P D:/Espressif/frameworks/esp-idf-v5.5.4/components/esptool_py/run_serial_tool.cmake"
+ninja: build stopped: subcommand failed.

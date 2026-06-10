@@ -235,8 +235,9 @@ SECTIONS
     KEEP(*(.exception_vectors.text));
     /* Code marked as running out of IRAM */
     _iram_text_start = ABSOLUTE(.);
+    arrays[iram0_text]
     mapping[iram0_text]
-  } > sram_seg
+  } > sram_low
   /* Marks the end of IRAM code segment */
   .iram0.text_end (NOLOAD) :
   {
@@ -245,40 +246,31 @@ SECTIONS
     
  . = ALIGN(4); 
  _iram_text_end = ABSOLUTE(.);
-  } > sram_seg
+  } > sram_low
   .iram0.data :
   {
     
  . = ALIGN(16); 
  _iram_data_start = ABSOLUTE(.);
+    arrays[iram0_data]
     mapping[iram0_data]
     _iram_data_end = ABSOLUTE(.);
-  } > sram_seg
+  } > sram_low
   .iram0.bss (NOLOAD) :
   {
     
  . = ALIGN(16); 
  _iram_bss_start = ABSOLUTE(.);
+    arrays[iram0_bss]
     mapping[iram0_bss]
     _iram_bss_end = ABSOLUTE(.);
     
  . = ALIGN(16); 
  _iram_end = ABSOLUTE(.);
-  } > sram_seg
-  /**
-
-   * This section is required to skip .iram0.text area because sram_seg and
-
-   * sram_seg reflect the same address space on different buses.
-
-   */
-  .dram0.dummy (NOLOAD):
-  {
-    . = ORIGIN(sram_seg) + _iram_end - _iram_start;
-  } > sram_seg
+  } > sram_low
   .dram0.data :
   {
-    _data_start = ABSOLUTE(.);
+    _data_start_low = ABSOLUTE(.);
     *(.gnu.linkonce.d.*)
     *(.data1)
     __global_pointer$ = . + 0x800;
@@ -287,9 +279,16 @@ SECTIONS
     *(.gnu.linkonce.s.*)
     *(.gnu.linkonce.s2.*)
     *(.jcr)
+    arrays[dram0_data]
     mapping[dram0_data]
-    _data_end = ABSOLUTE(.);
-  } > sram_seg
+    _data_end_low = ABSOLUTE(.);
+  } > sram_low
+  .dram1.data :
+  {
+    _data_start_high = ABSOLUTE(.);
+    mapping[dram0_data]
+    _data_end_high = ABSOLUTE(.);
+  } > sram_high
   /**
 
    * This section holds data that should not be initialized at power up.
@@ -310,32 +309,7 @@ SECTIONS
     
  . = ALIGN(4); 
  _noinit_end = ABSOLUTE(.);
-  } > sram_seg
-    .dram0.bss (NOLOAD) :
-  {
-    
- . = ALIGN(4); 
- _bss_start = ABSOLUTE(.);
-    /**
-
-     * ldgen places all bss-related data to mapping[dram0_bss]
-
-     * (See components/esp_system/app.lf).
-
-     */
-    mapping[dram0_bss]
-    
- . = ALIGN(4); 
- _bss_end = ABSOLUTE(.);
-  } > sram_seg
-  /* Marks the end of data, bss and possibly rodata */
-  .dram0.heap_start (NOLOAD) :
-  {
-    
- . = ALIGN(16); 
- _heap_start = ABSOLUTE(.);
-  } > sram_seg
-  ASSERT(((_heap_start - ORIGIN(sram_seg)) <= LENGTH(sram_seg)), "DRAM segment data does not fit.")
+  } > sram_low
   .flash.text :
   {
     _stext = .;
@@ -458,26 +432,33 @@ SECTIONS
 
      * Excluding crtbegin.o/crtend.o since IDF doesn't use the toolchain crt.
 
+     *
+
+     * RISC-V gcc is configured with --enable-initfini-array so it emits
+
+     * .init_array section instead. But the init_priority sections will be
+
+     * sorted for iteration in ascending order during startup.
+
+     * The rest of the init_array sections is sorted for iteration in descending
+
+     * order during startup, however. Hence a different section is generated for
+
+     * the init_priority functions which is iterated in ascending order during
+
+     * startup. The corresponding code can be found in startup.c.
+
      */
     
  . = ALIGN(4); 
- __preinit_array_start = ABSOLUTE(.);
-    
- . = ALIGN(4); 
- __bothinit_array_start = ABSOLUTE(.);
-    KEEP (*(.preinit_array))
-    __preinit_array_end = ABSOLUTE(.);
-    . = ALIGN(4);
-    PROVIDE(__init_priority_array_start = ABSOLUTE(.));
-    KEEP (*(SORT_BY_INIT_PRIORITY(EXCLUDE_FILE (*crtend.* *crtbegin.*) .init_array.*)))
-    . = ALIGN(4);
-    PROVIDE(__init_priority_array_end = ABSOLUTE(.));
+ __init_priority_array_start = ABSOLUTE(.);
+    KEEP (*(EXCLUDE_FILE (*crtend.* *crtbegin.*) .init_array.*))
+    __init_priority_array_end = ABSOLUTE(.);
     
  . = ALIGN(4); 
  __init_array_start = ABSOLUTE(.);
     KEEP (*(EXCLUDE_FILE (*crtend.* *crtbegin.*) .init_array))
     __init_array_end = ABSOLUTE(.);
-    __bothinit_array_end = ABSOLUTE(.);
     /* Addresses of memory regions reserved via SOC_RESERVE_MEMORY_REGION() */
     
  . = ALIGN(4); 
@@ -563,6 +544,55 @@ SECTIONS
     . = ORIGIN(ext_ram_seg) + (_rodata_reserved_end - _flash_rodata_dummy_start);
     . = ALIGN (0x10000);
   } > ext_ram_seg
+  .dram0.bss (NOLOAD) :
+  {
+    
+ . = ALIGN(4); 
+ _bss_start_low = ABSOLUTE(.);
+    /**
+
+     * ldgen places all bss-related data to mapping[dram0_bss]
+
+     * (See components/esp_system/app.lf).
+
+     */
+    arrays[dram0_bss]
+    mapping[dram0_bss]
+    
+ . = ALIGN(4); 
+ _bss_end_low = ABSOLUTE(.);
+  } > sram_low
+  .dram1.bss (NOLOAD) :
+  {
+    
+ . = ALIGN(4); 
+ _bss_start_high = ABSOLUTE(.);
+    /**
+
+     * ldgen places all bss-related data to mapping[dram0_bss]
+
+     * (See components/esp_system/app.lf).
+
+     */
+    mapping[dram0_bss]
+    
+ . = ALIGN(4); 
+ _bss_end_high = ABSOLUTE(.);
+  } > sram_high
+  /* Marks the end of data, bss and possibly rodata */
+  .dram0.heap_start_low (NOLOAD) :
+  {
+    
+ . = ALIGN(16); 
+ _heap_start_low = ABSOLUTE(.);
+  } > sram_low
+    /* Marks the end of data, bss and possibly rodata */
+  .dram1.heap_start_high (NOLOAD) :
+  {
+    
+ . = ALIGN(16); 
+ _heap_start_high = ABSOLUTE(.);
+  } > sram_high
   /**
 
    * This section is not included in the binary image; it is only present in the ELF file.

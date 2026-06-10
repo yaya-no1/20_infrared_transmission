@@ -20,14 +20,12 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "nvs_flash.h"
+#include "esp_log.h"
 #include "led.h"
-#include "lcd.h"
 #include "rmt_nec_rx.h"
 #include "rmt_nec_tx.h"
-#include <stdio.h>
 
 
-uint8_t tbuf[40];
 const char *TAG = "rmt_rx";
 
 /**
@@ -44,10 +42,7 @@ void rmt_rx_scan(rmt_symbol_word_t *rmt_nec_symbols, size_t symbol_num)
         {
             if (rmt_nec_parse_frame(rmt_nec_symbols) )
             {
-                lcd_fill(110, 130, 200, 150, WHITE);
-                sprintf((char *)tbuf, "%d", s_nec_code_command);
                 ESP_LOGI(TAG,"RX KEYCNT = %d", s_nec_code_command);
-                lcd_show_string(110, 130, 200, 16, 16, (char *)tbuf, BLUE);
             }
             break;
         }
@@ -86,15 +81,8 @@ void app_main(void)
     }
 
     led_init();                 /* LED初始化 */
-    lcd_init();                 /* LCD屏初始化 */
     rmt_nec_rx_init();          /* 红外接收器件初始化 */
     rmt_nec_tx_init();          /* 红外发送器件初始化 */
-
-    lcd_show_string(30,  50, 200, 16, 16, "ESP32-P4", RED);
-    lcd_show_string(30,  70, 200, 16, 16, "RMT TX TEST", RED);
-    lcd_show_string(30,  90, 200, 16, 16, "ATOM@ALIENTEK", RED);
-    lcd_show_string(30, 110, 200, 16, 16, "TX KEYVAL:", RED);
-    lcd_show_string(30, 130, 200, 16, 16, "RX KEYVAL:", RED);
 
     while (1)
     {
@@ -117,10 +105,7 @@ void app_main(void)
                 .command = t,
             };
 
-            lcd_fill(110, 110, 200, 150, WHITE);
-            sprintf((char *)tbuf, "%d", scan_code.command);
             ESP_LOGI(TAG, "TX KEYVAL = %d", scan_code.command);
-            lcd_show_string(110, 110, 200, 16, 16, (char *)tbuf, BLUE);
             ESP_ERROR_CHECK(rmt_transmit(tx_channel, nec_encoder, &scan_code, sizeof(scan_code), &transmit_config));    /* 通过RMT发送信道传输数据 */
         }
     
